@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview Dashboard — Mshale Bet Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#35B85B',
+        'on-primary': '#081C0E',
+        'primary-container': '#163821',
+        'on-primary-container': '#8CF0A8',
+        'secondary': '#32B9E8',
+        'on-secondary': '#041E29',
+        'secondary-container': '#123442',
+        'on-secondary-container': '#9CE3FA',
+        'tertiary': '#E83F55',
+        'on-tertiary': '#1E0407',
+        'tertiary-container': '#3E1219',
+        'on-tertiary-container': '#FFB3BC',
+        'positive': '#35B85B',
+        'on-positive': '#081C0E',
+        'positive-container': '#163821',
+        'on-positive-container': '#8CF0A8',
+        'negative': '#E83F55',
+        'on-negative': '#1E0407',
+        'negative-container': '#3E1219',
+        'on-negative-container': '#FFB3BC',
+        'warning': '#F5B841',
+        'on-warning': '#2B1D00',
+        'error': '#E83F55',
+        'on-error': '#1E0407',
+        'error-container': '#3E1219',
+        'on-error-container': '#FFB3BC',
+        'background': '#101010',
+        'on-background': '#EDEDED',
+        'surface': '#101010',
+        'surface-dim': '#101010',
+        'surface-bright': '#333333',
+        'surface-container-lowest': '#101010',
+        'surface-container-low': '#202020',
+        'surface-container': '#292929',
+        'surface-container-high': '#292929',
+        'surface-container-highest': '#333333',
+        'on-surface': '#EDEDED',
+        'on-surface-variant': '#A0A0A0',
+        'outline': '#5E5E5E',
+        'outline-variant': '#303030',
+        'inverse-surface': '#EDEDED',
+        'inverse-on-surface': '#101010',
+        'inverse-primary': '#163821',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Shell -->
+    <aside class="min-h-[1024px] w-full lg:w-64 shrink-0 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-4 gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-9 h-9 rounded bg-primary-container border border-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">monitoring</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">MSHALE BET TRACKER</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mshale Tech Services</p>
+          </div>
+        </div>
+
+        <!-- Primary 10-Section Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview Dashboard</span>
+          </a>
+          <a href="#mbk-777" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span data-design-text-token="label-lg">MBK 777</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-positive" aria-label="Connected"></span>
+          </a>
+          <a href="#manyanga-bets" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">point_of_sale</span>
+              <span data-design-text-token="label-lg">Manyanga Bets</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-warning" aria-label="Manual CSV"></span>
+          </a>
+          <a href="#stellar-bets" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">devices</span>
+              <span data-design-text-token="label-lg">Stellar Bets</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-positive" aria-label="Connected"></span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+
+          <a href="#daily-statistics" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Daily Statistics</span>
+          </a>
+          <a href="#calendar-records" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Calendar Records</span>
+          </a>
+          <a href="#delta-analysis" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">change_history</span>
+            <span data-design-text-token="label-lg">Delta Analysis</span>
+          </a>
+          <a href="#website-connections" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">Website Connections</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Cashier / Timezone Footer -->
+      <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kelvin Mshale</span>
+          <span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label text-label-sm text-primary" data-design-text-token="label-sm">Admin</span>
+        </div>
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Africa/Nairobi (EAT)</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Operational Header -->
+      <header class="bg-surface-container-low border-b border-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Overview Dashboard</h1>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">20 Dec 2026 · EAT</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Consolidated cashier ledger across MBK 777, Manyanga Bets, and Stellar Bets
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Horizon Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Time horizon" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-lowest border border-outline-variant">
+              <button role="tab" id="tab-day" data-horizon="day" aria-selected="true" tabindex="0" class="horizon-tab px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Day</span>
+              </button>
+              <button role="tab" id="tab-week" data-horizon="week" aria-selected="false" tabindex="-1" class="horizon-tab px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Week</span>
+              </button>
+              <button role="tab" id="tab-month" data-horizon="month" aria-selected="false" tabindex="-1" class="horizon-tab px-3 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Month</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Export Button -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export Ledger</span>
+          </button>
+
+          <!-- Primary Sync Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-lg">Sync All Platforms</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="p-6 flex flex-col gap-6">
+        <!-- Section 1: Three Independent Platform Status Cards -->
+        <section aria-label="Platform connection status" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <!-- MBK 777 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">MBK 777</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5 truncate" data-design-text-token="mono-sm">cashier.mbk777.com/cashier/mbk</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Connected API</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Today Net</p>
+                <p class="font-mono text-mono-lg text-positive tabular-nums" data-design-text-token="mono-lg">+KES 214,350</p>
+              </div>
+              <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">+11.8%</span>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Synced 07:45 EAT</span>
+              <a href="#mbk-777" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Open Ledger</a>
+            </footer>
+          </article>
+
+          <!-- Manyanga Bets -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Manyanga Bets</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5 truncate" data-design-text-token="mono-sm">cashdesk.manyanga-bets.com</p>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-warning border border-outline-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Manual CSV</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Today Net</p>
+                <p class="font-mono text-mono-lg text-positive tabular-nums" data-design-text-token="mono-lg">+KES 168,900</p>
+              </div>
+              <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">+6.4%</span>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Imported 07:30 EAT</span>
+              <a href="#website-connections" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Import CSV</a>
+            </footer>
+          </article>
+
+          <!-- Stellar Bets -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Stellar Bets</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5 truncate" data-design-text-token="mono-sm">cashdesk.stellar-bets.com/devices</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Connected API</span>
+              </span>
+            </header>
+            <div class="flex items-baseline justify-between gap-2">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Today Net</p>
+                <p class="font-mono text-mono-lg text-on-negative-container tabular-nums" data-design-text-token="mono-lg">-KES 28,450</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-negative-container tabular-nums" data-design-text-token="mono-sm">-3.2%</span>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Synced 07:42 EAT</span>
+              <a href="#stellar-bets" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Open Ledger</a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Section 2: Combined KPI Metrics -->
+        <section aria-label="Combined financial summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Combined Net Performance</h3>
+              <span class="px-2 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+8.4%</span>
+            </header>
+            <div>
+              <p id="kpi-net" class="font-mono text-mono-lg text-positive tabular-nums" data-design-text-token="mono-lg">+KES 354,800</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">vs. +KES 327,300 yesterday</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Stakes</h3>
+              <span class="px-2 py-0.5 rounded-full bg-positive-container text-on-positive-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+12.1%</span>
+            </header>
+            <div>
+              <p id="kpi-stakes" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">KES 2,845,600</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">1,482 total transactions</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Payouts</h3>
+              <span class="px-2 py-0.5 rounded-full bg-negative-container text-on-negative-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+12.7%</span>
+            </header>
+            <div>
+              <p id="kpi-payouts" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">KES 2,490,800</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">614 winning · 868 losing bets</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Closing Balance</h3>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Live</span>
+            </header>
+            <div>
+              <p id="kpi-closing" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">KES 1,942,150</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1 tabular-nums" data-design-text-token="body-sm">Opening: KES 1,587,350</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section 3: Charts & Analytics -->
+        <section aria-label="Financial analytics charts" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Daily Stakes vs Payouts -->
+          <div class="lg:col-span-7 bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Daily Stakes vs Payouts (7-Day EAT)</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Combined volume across all three cashier platforms</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span> Stakes
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-body text-body-sm text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-negative"></span> Payouts
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 640 220" class="w-full h-56" role="img" aria-label="7-day stakes versus payouts bar chart">
+                <!-- Horizontal Gridlines -->
+                <line x1="48" y1="20" x2="620" y2="20" stroke="#303030" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="70" x2="620" y2="70" stroke="#303030" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="120" x2="620" y2="120" stroke="#303030" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="170" x2="620" y2="170" stroke="#303030"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="40" y="24" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">3.0M</text>
+                <text x="40" y="74" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">2.0M</text>
+                <text x="40" y="124" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">1.0M</text>
+                <text x="40" y="174" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">0</text>
+
+                <!-- 14 Dec -->
+                <rect x="72" y="65" width="18" height="105" rx="3" fill="#32B9E8"></rect>
+                <rect x="94" y="82" width="18" height="88" rx="3" fill="#E83F55"></rect>
+                <text x="92" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">14 Dec</text>
+
+                <!-- 15 Dec -->
+                <rect x="150" y="54" width="18" height="116" rx="3" fill="#32B9E8"></rect>
+                <rect x="172" y="68" width="18" height="102" rx="3" fill="#E83F55"></rect>
+                <text x="170" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">15 Dec</text>
+
+                <!-- 16 Dec -->
+                <rect x="228" y="78" width="18" height="92" rx="3" fill="#32B9E8"></rect>
+                <rect x="250" y="72" width="18" height="98" rx="3" fill="#E83F55"></rect>
+                <text x="248" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">16 Dec</text>
+
+                <!-- 17 Dec -->
+                <rect x="306" y="48" width="18" height="122" rx="3" fill="#32B9E8"></rect>
+                <rect x="328" y="64" width="18" height="106" rx="3" fill="#E83F55"></rect>
+                <text x="326" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">17 Dec</text>
+
+                <!-- 18 Dec -->
+                <rect x="384" y="42" width="18" height="128" rx="3" fill="#32B9E8"></rect>
+                <rect x="406" y="60" width="18" height="110" rx="3" fill="#E83F55"></rect>
+                <text x="404" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">18 Dec</text>
+
+                <!-- 19 Dec -->
+                <rect x="462" y="44" width="18" height="126" rx="3" fill="#32B9E8"></rect>
+                <rect x="484" y="60" width="18" height="110" rx="3" fill="#E83F55"></rect>
+                <text x="482" y="192" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">19 Dec</text>
+
+                <!-- 20 Dec -->
+                <rect x="540" y="28" width="18" height="142" rx="3" fill="#32B9E8"></rect>
+                <rect x="562" y="46" width="18" height="124" rx="3" fill="#E83F55"></rect>
+                <text x="560" y="192" text-anchor="middle" fill="#EDEDED" font-family="Instrument Sans" font-weight="600" font-size="11">20 Dec</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Daily Profit / Loss & Delta -->
+          <div class="lg:col-span-5 bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Daily Net Profit / Loss</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Green = Profit · Red = Net Loss</p>
+              </div>
+              <span class="font-mono text-mono-sm text-positive tabular-nums" data-design-text-token="mono-sm">Delta +KES 27,500</span>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 420 220" class="w-full h-56" role="img" aria-label="7-day net profit and loss bar chart">
+                <line x1="48" y1="30" x2="400" y2="30" stroke="#303030" stroke-dasharray="3 3"></line>
+                <line x1="48" y1="120" x2="400" y2="120" stroke="#5E5E5E"></line>
+                <line x1="48" y1="175" x2="400" y2="175" stroke="#303030" stroke-dasharray="3 3"></line>
+
+                <text x="40" y="34" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">+400k</text>
+                <text x="40" y="124" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">0</text>
+                <text x="40" y="179" text-anchor="end" fill="#A0A0A0" font-family="Red Hat Mono" font-size="11">-200k</text>
+
+                <!-- 14 Dec (+340k) -->
+                <rect x="66" y="44" width="26" height="76" rx="3" fill="#35B85B"></rect>
+                <text x="79" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">14</text>
+
+                <!-- 15 Dec (+280k) -->
+                <rect x="114" y="57" width="26" height="63" rx="3" fill="#35B85B"></rect>
+                <text x="127" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">15</text>
+
+                <!-- 16 Dec (-120k) -->
+                <rect x="162" y="120" width="26" height="32" rx="3" fill="#E83F55"></rect>
+                <text x="175" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">16</text>
+
+                <!-- 17 Dec (+320k) -->
+                <rect x="210" y="48" width="26" height="72" rx="3" fill="#35B85B"></rect>
+                <text x="223" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">17</text>
+
+                <!-- 18 Dec (+360k) -->
+                <rect x="258" y="39" width="26" height="81" rx="3" fill="#35B85B"></rect>
+                <text x="271" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">18</text>
+
+                <!-- 19 Dec (+327k) -->
+                <rect x="306" y="46" width="26" height="74" rx="3" fill="#35B85B"></rect>
+                <text x="319" y="198" text-anchor="middle" fill="#A0A0A0" font-family="Instrument Sans" font-size="11">19</text>
+
+                <!-- 20 Dec (+355k) -->
+                <rect x="354" y="40" width="26" height="80" rx="3" fill="#35B85B"></rect>
+                <text x="367" y="198" text-anchor="middle" fill="#EDEDED" font-family="Instrument Sans" font-weight="600" font-size="11">20</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Three-Website Comparison Matrix -->
+        <section aria-label="Three-website comparison table" class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Three-Website Performance Comparison</h2>
+              <p id="comparison-subtitle" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Showing Day snapshot for 20 Dec 2026 (Africa/Nairobi)</p>
+            </div>
+            <a href="#delta-analysis" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Compare Any Two Dates →</a>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase">
+                      <span data-design-text-token="label-sm">Metric</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-sm">MBK 777</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-sm">Manyanga Bets</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-sm">Stellar Bets</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-primary uppercase text-right">
+                      <span data-design-text-token="label-sm">Combined Total</span>
+                    </th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-sm text-on-surface-variant uppercase text-right">
+                      <span data-design-text-token="label-sm">Delta %</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-tbody" class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Total Stakes</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 1,140,200</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 984,500</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 720,900</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-primary text-right tabular-nums"><span data-design-text-token="mono-md">KES 2,845,600</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-positive text-right tabular-nums"><span data-design-text-token="mono-sm">+12.1%</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Total Payouts</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 925,850</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 815,600</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 749,350</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-primary text-right tabular-nums"><span data-design-text-token="mono-md">KES 2,490,800</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-on-negative-container text-right tabular-nums"><span data-design-text-token="mono-sm">+12.7%</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Total Deposits</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 265,000</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 210,000</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 165,000</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-primary text-right tabular-nums"><span data-design-text-token="mono-md">KES 640,000</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-positive text-right tabular-nums"><span data-design-text-token="mono-sm">+5.8%</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Total Withdrawals</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 112,400</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 94,800</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">KES 78,000</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-primary text-right tabular-nums"><span data-design-text-token="mono-md">KES 285,200</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-on-negative-container text-right tabular-nums"><span data-design-text-token="mono-sm">-2.4%</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-body text-body-md text-on-surface"><span data-design-text-token="body-md">Total Transactions</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">612</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">488</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-surface text-right tabular-nums"><span data-design-text-token="mono-md">382</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-primary text-right tabular-nums"><span data-design-text-token="mono-md">1,482</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-positive text-right tabular-nums"><span data-design-text-token="mono-sm">+9.3%</span></td>
+                  </tr>
+                  <tr class="bg-surface-container hover:bg-surface-container-high transition-colors duration-state-change">
+                    <td class="py-3 px-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">Net Profit / Loss</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-positive text-right tabular-nums"><span data-design-text-token="mono-md">+KES 214,350</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-positive text-right tabular-nums"><span data-design-text-token="mono-md">+KES 168,900</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-on-negative-container text-right tabular-nums"><span data-design-text-token="mono-md">-KES 28,450</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-md text-positive text-right tabular-nums"><span data-design-text-token="mono-md">+KES 354,800</span></td>
+                    <td class="py-3 px-4 font-mono text-mono-sm text-positive text-right tabular-nums"><span data-design-text-token="mono-sm">+8.4%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.horizon-tab');
+      var subtitle = document.getElementById('comparison-subtitle');
+      var kpiNet = document.getElementById('kpi-net');
+      var kpiStakes = document.getElementById('kpi-stakes');
+      var kpiPayouts = document.getElementById('kpi-payouts');
+      var kpiClosing = document.getElementById('kpi-closing');
+
+      var dataByHorizon = {
+        day: {
+          subtitle: 'Showing Day snapshot for 20 Dec 2026 (Africa/Nairobi)',
+          net: '+KES 354,800',
+          stakes: 'KES 2,845,600',
+          payouts: 'KES 2,490,800',
+          closing: 'KES 1,942,150'
+        },
+        week: {
+          subtitle: 'Showing 7-Day aggregate (14 Dec – 20 Dec 2026, Africa/Nairobi)',
+          net: '+KES 1,852,400',
+          stakes: 'KES 17,410,200',
+          payouts: 'KES 15,557,800',
+          closing: 'KES 1,942,150'
+        },
+        month: {
+          subtitle: 'Showing Month-to-Date aggregate (01 Dec – 20 Dec 2026, Africa/Nairobi)',
+          net: '+KES 5,418,900',
+          stakes: 'KES 51,920,000',
+          payouts: 'KES 46,501,100',
+          closing: 'KES 1,942,150'
+        }
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-horizon');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.classList.toggle('bg-surface-container-high', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+          var d = dataByHorizon[key];
+          if (d) {
+            subtitle.textContent = d.subtitle;
+            kpiNet.textContent = d.net;
+            kpiStakes.textContent = d.stakes;
+            kpiPayouts.textContent = d.payouts;
+            kpiClosing.textContent = d.closing;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

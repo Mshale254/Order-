@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeskPulse — Statistics Dashboard (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB68E',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006A63',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#72F7EA',
+        'light-on-success-container': '#00201D',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#9B4500',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#51DBCE',
+        'dark-on-success': '#003733',
+        'dark-success-container': '#00504A',
+        'dark-on-success-container': '#72F7EA',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col gap-gutter-md px-page-margin py-gutter-md pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">DeskPulse</h1>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Cashier: Kaiboi · EAT</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync all portals" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+        </button>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-sm">CSV</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Daily Date Selector & Portal Authorization Strip -->
+    <div class="flex items-center justify-between gap-gutter-xs bg-light-surface-container-low rounded-full px-gutter-sm py-gutter-xs">
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" id="prev-day-btn" aria-label="Previous day" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" id="open-calendar-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">calendar_month</span>
+          <span id="selected-date-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">19.12.2026</span>
+        </button>
+        <button type="button" id="next-day-btn" aria-label="Next day" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+      <button type="button" id="open-auth-strip-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock_open</span>
+        <span data-design-text-token="label-sm" id="auth-summary-badge">2/3 Authorized</span>
+      </button>
+    </div>
+
+    <!-- Portal Authorization Card -->
+    <section class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm" aria-label="Website authorization">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Portal Authorization</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sign in to each cashdesk to sync stats on one page</p>
+        </div>
+        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest rounded-sm px-gutter-sm py-gutter-xs">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Manyanga Bets</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">cashdesk.manyanga-bets.com</p>
+          </div>
+          <button type="button" data-auth-portal="manyanga" class="auth-trigger px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Authorized</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest rounded-sm px-gutter-sm py-gutter-xs">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">MBK777 Cashier</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">cashier.mbk777.com</p>
+          </div>
+          <button type="button" data-auth-portal="mbk777" class="auth-trigger px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Authorized</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm bg-light-surface-container-lowest rounded-sm px-gutter-sm py-gutter-xs">
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Stellar Bets</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">cashdesk.stellar-bets.com</p>
+          </div>
+          <button type="button" data-auth-portal="stellar" class="auth-trigger px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Authorize</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Switcher Tabs -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+      <div role="tablist" aria-label="Betting portals" class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-high">
+        <button role="tab" data-portal="all" aria-selected="true" class="portal-tab px-gutter-xs py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm text-center transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">All</span>
+        </button>
+        <button role="tab" data-portal="manyanga" aria-selected="false" class="portal-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Manyanga</span>
+        </button>
+        <button role="tab" data-portal="mbk777" aria-selected="false" class="portal-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">MBK777</span>
+        </button>
+        <button role="tab" data-portal="stellar" aria-selected="false" class="portal-tab px-gutter-xs py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Stellar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Hero KPI: Daily Net Profit + Float -->
+    <section class="grid grid-cols-1 gap-gutter-sm">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm" id="kpi-profit-label">Daily Net Profit · 19.12</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm" id="kpi-margin">+75.3% Margin</span>
+        </div>
+        <p class="font-display text-display-lg-mobile text-light-secondary tabular-nums" data-design-text-token="display-lg-mobile" id="kpi-profit-val">4,210.50 KSh</p>
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Float</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm" id="kpi-float-val">27,368.34</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Receipts</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm" id="kpi-receipts-val">58</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Payouts</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm" id="kpi-payouts-val">1,380.00</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7-Day Net Profit Trend -->
+    <section class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Daily Profit Trend</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">KSh</span>
+      </div>
+      <div class="grid grid-cols-7 gap-gutter-xs items-end h-24 pt-gutter-sm">
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-primary h-[48%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">14</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-primary h-[62%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">15</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-primary h-[55%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">16</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-primary h-[78%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">17</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-primary h-[69%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">18</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-secondary h-[92%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface font-semibold" data-design-text-token="mono-sm">19</span>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+          <div class="w-full rounded-sm bg-light-surface-container-highest h-[30%]"></div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">20</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Breakdown Cards -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Portal Breakdown</h2>
+
+      <article data-portal-card="manyanga" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Manyanga Bets</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">KAIBOI · Aviator &amp; Kuku Road</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">6,890.40 KSh</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm text-left">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Float</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">14,540.72</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Devices</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">2 linked</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Players</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">10 active</p>
+          </div>
+        </div>
+      </article>
+
+      <article data-portal-card="mbk777" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">MBK777 Cashier</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">#13331 · Kiosk 1 &amp; Desk</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">8,069.00 KSh</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm text-left">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Receipts</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">137</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Total In</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">10,505.60</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Payouts</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">2,436.60</p>
+          </div>
+        </div>
+      </article>
+
+      <article data-portal-card="stellar" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Stellar Bets</h3>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ID 6mzB2 · Device Gpvm9</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">4,461.40 KSh</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm text-left">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Float</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12,267.62</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Devices</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1 remote</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Players</p>
+            <p class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">7 active</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Recent Receipts & Payouts Log -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Records</h2>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Latest 5</span>
+      </div>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest rounded-md overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Portal / Time</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Amount</span></th>
+              <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right"><span data-design-text-token="label-sm">Result</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr data-portal-row="mbk777">
+              <td class="px-gutter-sm py-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">MBK777 · Kiosk 1</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19.12 20:02</p>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">50.00</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-error text-right tabular-nums" data-design-text-token="mono-sm">Loss</td>
+            </tr>
+            <tr data-portal-row="mbk777">
+              <td class="px-gutter-sm py-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">MBK777 · Kaiboi</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19.12 19:30</p>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">702.00</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-secondary text-right tabular-nums" data-design-text-token="mono-sm">Paid out</td>
+            </tr>
+            <tr data-portal-row="manyanga">
+              <td class="px-gutter-sm py-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Manyanga · TVJ5 P1</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19.12 19:18</p>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">450.00</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-secondary text-right tabular-nums" data-design-text-token="mono-sm">+450.00</td>
+            </tr>
+            <tr data-portal-row="stellar">
+              <td class="px-gutter-sm py-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Stellar · Gpvm9 #3</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19.12 19:05</p>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">300.00</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-secondary text-right tabular-nums" data-design-text-token="mono-sm">Settled</td>
+            </tr>
+            <tr data-portal-row="mbk777">
+              <td class="px-gutter-sm py-gutter-sm">
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">MBK777 · Kiosk 1</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19.12 18:50</p>
+              </td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface text-right tabular-nums" data-design-text-token="mono-sm">200.00</td>
+              <td class="px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-error text-right tabular-nums" data-design-text-token="mono-sm">Loss</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Portal Authorization Modal -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-end sm:items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="w-full max-w-[360px] bg-light-surface-container-lowest rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div>
+          <h2 id="auth-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Authorize Portal</h2>
+          <p id="auth-modal-url" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">cashdesk.stellar-bets.com</p>
+        </div>
+        <button type="button" id="close-auth-modal" aria-label="Close authorization dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="auth-form" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="auth-username" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Cashier ID / Username</label>
+          <input id="auth-username" type="text" value="hawai02_7522_8he" class="w-full rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0" required>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="auth-password" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Password / Session Key</label>
+          <input id="auth-password" type="password" value="••••••••••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0" required>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="cancel-auth-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Cancel</span>
+          </button>
+          <button type="submit" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Authorize &amp; Sync</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Daily Calendar Picker Modal -->
+  <div id="calendar-modal" hidden class="fixed inset-0 z-50 bg-light-scrim/50 flex items-end sm:items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title">
+    <div class="w-full max-w-[360px] bg-light-surface-container-lowest rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 id="calendar-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">December 2026</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select a day to view daily cashdesk records</p>
+        </div>
+        <button type="button" id="close-calendar-modal" aria-label="Close calendar" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-7 gap-gutter-xs text-center">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mo</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tu</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">We</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Th</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fr</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sa</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Su</span>
+      </div>
+
+      <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs text-center">
+        <!-- Populated by script -->
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+        <button type="button" id="jump-today-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Today (19.12)</span>
+        </button>
+        <button type="button" id="done-calendar-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dailyTotals = {
+        14: { all: ['2,140.00 KSh', '+68.2% Margin', '34', '710.00'], manyanga: ['760.00 KSh', '+66.0% Margin', '12', '280.00'], mbk777: ['890.00 KSh', '+71.4% Margin', '14', '250.00'], stellar: ['490.00 KSh', '+65.8% Margin', '8', '180.00'] },
+        15: { all: ['2,810.20 KSh', '+70.5% Margin', '41', '920.00'], manyanga: ['980.20 KSh', '+68.9% Margin', '14', '340.00'], mbk777: ['1,180.00 KSh', '+73.2% Margin', '18', '360.00'], stellar: ['650.00 KSh', '+67.4% Margin', '9', '220.00'] },
+        16: { all: ['2,430.00 KSh', '+69.1% Margin', '37', '840.00'], manyanga: ['840.00 KSh', '+67.5% Margin', '12', '310.00'], mbk777: ['1,020.00 KSh', '+72.0% Margin', '16', '320.00'], stellar: ['570.00 KSh', '+66.2% Margin', '9', '210.00'] },
+        17: { all: ['3,520.60 KSh', '+73.8% Margin', '49', '1,120.00'], manyanga: ['1,240.60 KSh', '+71.2% Margin', '17', '410.00'], mbk777: ['1,480.00 KSh', '+76.4% Margin', '21', '420.00'], stellar: ['800.00 KSh', '+71.0% Margin', '11', '290.00'] },
+        18: { all: ['3,109.50 KSh', '+71.6% Margin', '44', '1,050.00'], manyanga: ['1,090.00 KSh', '+69.4% Margin', '15', '380.00'], mbk777: ['1,319.50 KSh', '+74.8% Margin', '19', '390.00'], stellar: ['700.00 KSh', '+68.9% Margin', '10', '280.00'] },
+        19: { all: ['4,210.50 KSh', '+75.3% Margin', '58', '1,380.00'], manyanga: ['1,520.00 KSh', '+73.1% Margin', '19', '490.00'], mbk777: ['1,740.50 KSh', '+78.2% Margin', '26', '520.00'], stellar: ['950.00 KSh', '+72.5% Margin', '13', '370.00'] },
+        20: { all: ['1,200.00 KSh', '+64.0% Margin', '19', '410.00'], manyanga: ['459.60 KSh', '+62.0% Margin', '7', '160.00'], mbk777: ['439.00 KSh', '+66.5% Margin', '8', '140.00'], stellar: ['301.40 KSh', '+63.1% Margin', '4', '110.00'] }
+      };
+      const floatByPortal = { all: '27,368.34', manyanga: '14,540.72', mbk777: '560.00', stellar: '12,267.62' };
+      const portalNames = { all: 'Daily Net Profit', manyanga: 'Manyanga Daily Profit', mbk777: 'MBK777 Daily Profit', stellar: 'Stellar Daily Profit' };
+      const portalMeta = {
+        manyanga: { name: 'Manyanga Bets', url: 'cashdesk.manyanga-bets.com', user: 'KAIBOI' },
+        mbk777: { name: 'MBK777 Cashier', url: 'cashier.mbk777.com', user: '13331_Kaiboi' },
+        stellar: { name: 'Stellar Bets', url: 'cashdesk.stellar-bets.com', user: 'hawai02_7522_8he' }
+      };
+      const authState = { manyanga: true, mbk777: true, stellar: false };
+      let activeAuthPortal = 'stellar';
+      let activePortal = 'all';
+      let selectedDay = 19;
+
+      const tabs = document.querySelectorAll('.portal-tab');
+      const cards = document.querySelectorAll('[data-portal-card]');
+      const rows = document.querySelectorAll('[data-portal-row]');
+      const authModal = document.getElementById('auth-modal');
+      const authTitle = document.getElementById('auth-modal-title');
+      const authUrl = document.getElementById('auth-modal-url');
+      const authUser = document.getElementById('auth-username');
+      const authSummaryBadge = document.getElementById('auth-summary-badge');
+      const calendarModal = document.getElementById('calendar-modal');
+      const calendarGrid = document.getElementById('calendar-grid');
+      const selectedDateLabel = document.getElementById('selected-date-label');
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function updateDashboard() {
+        const dayKey = dailyTotals[selectedDay] ? selectedDay : 19;
+        const d = dailyTotals[dayKey][activePortal];
+        const dd = pad2(selectedDay);
+        selectedDateLabel.textContent = dd + '.12.2026';
+        document.getElementById('kpi-profit-label').textContent = portalNames[activePortal] + ' · ' + dd + '.12';
+        document.getElementById('kpi-profit-val').textContent = dailyTotals[selectedDay] ? d[0] : '0.00 KSh';
+        document.getElementById('kpi-margin').textContent = dailyTotals[selectedDay] ? d[1] : 'No records';
+        document.getElementById('kpi-float-val').textContent = floatByPortal[activePortal];
+        document.getElementById('kpi-receipts-val').textContent = dailyTotals[selectedDay] ? d[2] : '0';
+        document.getElementById('kpi-payouts-val').textContent = dailyTotals[selectedDay] ? d[3] : '0.00';
+        renderCalendar();
+      }
+
+      function renderCalendar() {
+        calendarGrid.innerHTML = '';
+        // Dec 1, 2026 is Tuesday -> 1 empty Monday slot
+        const empty = document.createElement('span');
+        calendarGrid.appendChild(empty);
+        for (let day = 1; day <= 31; day++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = day === selectedDay;
+          const hasData = Boolean(dailyTotals[day]);
+          btn.className = 'h-9 rounded-full font-mono text-mono-sm tabular-nums flex flex-col items-center justify-center transition-colors duration-state-change ' +
+            (isSelected
+              ? 'bg-light-primary text-light-on-primary font-semibold'
+              : hasData
+                ? 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high'
+                : 'text-light-on-surface-variant hover:bg-light-surface-container-low');
+          btn.textContent = String(day);
+          btn.addEventListener('click', function () {
+            selectedDay = day;
+            updateDashboard();
+          });
+          calendarGrid.appendChild(btn);
+        }
+      }
+
+      document.getElementById('open-calendar-btn').addEventListener('click', function () {
+        renderCalendar();
+        calendarModal.hidden = false;
+      });
+      document.getElementById('close-calendar-modal').addEventListener('click', function () { calendarModal.hidden = true; });
+      document.getElementById('done-calendar-btn').addEventListener('click', function () { calendarModal.hidden = true; });
+      document.getElementById('jump-today-btn').addEventListener('click', function () {
+        selectedDay = 19;
+        updateDashboard();
+      });
+      document.getElementById('prev-day-btn').addEventListener('click', function () {
+        if (selectedDay > 1) { selectedDay -= 1; updateDashboard(); }
+      });
+      document.getElementById('next-day-btn').addEventListener('click', function () {
+        if (selectedDay < 31) { selectedDay += 1; updateDashboard(); }
+      });
+
+      function openAuthModal(portal) {
+        activeAuthPortal = portal || 'stellar';
+        const meta = portalMeta[activeAuthPortal];
+        authTitle.textContent = 'Authorize ' + meta.name;
+        authUrl.textContent = meta.url;
+        authUser.value = meta.user;
+        authModal.hidden = false;
+      }
+
+      function closeAuthModal() {
+        authModal.hidden = true;
+      }
+
+      document.getElementById('open-auth-strip-btn').addEventListener('click', function () {
+        openAuthModal(authState.stellar ? 'manyanga' : 'stellar');
+      });
+      document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+      document.getElementById('cancel-auth-btn').addEventListener('click', closeAuthModal);
+
+      document.querySelectorAll('.auth-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openAuthModal(btn.getAttribute('data-auth-portal'));
+        });
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        authState[activeAuthPortal] = true;
+        const btn = document.querySelector('.auth-trigger[data-auth-portal="' + activeAuthPortal + '"]');
+        if (btn) {
+          btn.className = 'auth-trigger px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0';
+          btn.querySelector('span').textContent = 'Authorized';
+        }
+        const count = Object.values(authState).filter(Boolean).length;
+        authSummaryBadge.textContent = count + '/3 Authorized';
+        closeAuthModal();
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activePortal = tab.getAttribute('data-portal');
+          tabs.forEach(function (t) {
+            const active = t.getAttribute('data-portal') === activePortal;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          updateDashboard();
+
+          cards.forEach(function (c) {
+            c.hidden = activePortal !== 'all' && c.getAttribute('data-portal-card') !== activePortal;
+          });
+          rows.forEach(function (r) {
+            r.hidden = activePortal !== 'all' && r.getAttribute('data-portal-row') !== activePortal;
+          });
+        });
+      });
+
+      renderCalendar();
+    })();
+  </script>
+
+
+</body></html>
